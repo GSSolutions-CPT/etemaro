@@ -1,11 +1,12 @@
 import { create } from 'zustand'
 import { readInitialToken, storeToken } from '../lib/token'
 
-export const TABS = ['agents', 'dashboard', 'tools', 'config', 'logs', 'chat'] as const
+export const TABS = ['agents', 'visualizer', 'dashboard', 'tools', 'config', 'logs', 'chat'] as const
 export type Tab = (typeof TABS)[number]
 
 export const TAB_LABEL: Record<Tab, string> = {
   agents: 'Agents',
+  visualizer: 'Visualizer',
   dashboard: 'Dashboard',
   tools: 'Tools',
   config: 'Config',

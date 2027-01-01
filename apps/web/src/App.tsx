@@ -10,6 +10,7 @@ import { useConnectionStore } from './stores/connectionStore'
 import { useTelemetryStore } from './stores/telemetryStore'
 import { TAB_LABEL, TABS, type Tab, useUiStore } from './stores/uiStore'
 import { AgentsView } from './views/AgentsView'
+import { AgentVisualizerView } from './views/AgentVisualizerView'
 import { ChatView } from './views/ChatView'
 import { ConfigView } from './views/ConfigView'
 import { DashboardView } from './views/DashboardView'
@@ -103,6 +104,9 @@ export default function App() {
               setTab('tools')
             }}
           />
+        ) : null}
+        {tab === 'visualizer' ? (
+          <AgentVisualizerView writeTools={writeTools} strategies={strategiesQuery.data ?? []} />
         ) : null}
         {tab === 'dashboard' ? <DashboardView snapshot={snapshot} /> : null}
         {tab === 'tools' ? <ToolsView catalog={catalog} initialToolName={openTool} /> : null}
